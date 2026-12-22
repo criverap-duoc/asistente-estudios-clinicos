@@ -674,20 +674,15 @@ def test_io_lectura_csv_json_y_n231_bom(tmp_path: Path) -> None:
     assert [(c.codigo, c.valor) for c in codigos] == [(1, "Hombre"), (2, "Mujer")]
 
 
-@pytest.mark.parametrize(
-    ("subcomando", "bloque"),
-    [
-        ("evaluar", "B5"),
-    ],
-)
-def test_cli_stubs(
-    subcomando: str,
-    bloque: str,
+def test_cli_subcomandos_en_help(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """Cada stub termina en 0 y reporta su bloque pendiente."""
-    codigo = cli.main([subcomando])
+    """Verifica que los 4 subcomandos estén registrados y sin stubs pendientes."""
+    assert not hasattr(cli, "_BLOQUES_PENDIENTES")
+    with pytest.raises(SystemExit) as exc_info:
+        cli.main(["--help"])
+    assert exc_info.value.code == 0
     salida = capsys.readouterr().out
-    assert codigo == 0
-    assert subcomando in salida
-    assert bloque in salida
+    for subcomando in ("redactar", "evaluar", "avisos", "accion"):
+        assert subcomando in salida
+    assert "pendiente:" not in salida.lower()

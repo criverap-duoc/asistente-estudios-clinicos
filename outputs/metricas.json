@@ -1,0 +1,641 @@
+{
+  "estudio": "EST-01",
+  "fecha_referencia": "2026-12-16",
+  "generado_en": "2026-12-22T19:34:40-03:00",
+  "n_notas_etiquetadas": 30,
+  "particiones": {
+    "metodo": "sha256_orden_determinista",
+    "desarrollo": [
+      "NOTA-009",
+      "NOTA-012",
+      "NOTA-014",
+      "NOTA-017",
+      "NOTA-021",
+      "NOTA-022",
+      "NOTA-025",
+      "NOTA-028",
+      "NOTA-032",
+      "NOTA-035",
+      "NOTA-038",
+      "NOTA-044",
+      "NOTA-049",
+      "NOTA-051",
+      "NOTA-055"
+    ],
+    "contraste": [
+      "NOTA-003",
+      "NOTA-005",
+      "NOTA-006",
+      "NOTA-010",
+      "NOTA-015",
+      "NOTA-019",
+      "NOTA-020",
+      "NOTA-024",
+      "NOTA-026",
+      "NOTA-027",
+      "NOTA-045",
+      "NOTA-047",
+      "NOTA-052",
+      "NOTA-059",
+      "NOTA-060"
+    ]
+  },
+  "asistente": {
+    "total": {
+      "n_notas": 30,
+      "bloqueadas": 0,
+      "recall_candidatos": {
+        "vp": 10,
+        "total_reales": 10,
+        "valor": 1.0,
+        "wilson_95": [
+          0.7225,
+          1.0
+        ]
+      },
+      "falsos_negativos_criticos": 0,
+      "matriz_confusion_3x3": {
+        "candidato": {
+          "candidato": 10,
+          "no_candidato": 0,
+          "revisar": 0
+        },
+        "no_candidato": {
+          "candidato": 0,
+          "no_candidato": 14,
+          "revisar": 0
+        },
+        "revisar": {
+          "candidato": 0,
+          "no_candidato": 0,
+          "revisar": 6
+        }
+      },
+      "precision_candidato": {
+        "vp": 10,
+        "fp": 0,
+        "total_predichos": 10,
+        "valor": 1.0
+      },
+      "tasa_revisar": {
+        "conteo": 6,
+        "total": 30,
+        "valor": 0.2
+      },
+      "exactitud_resultado": {
+        "aciertos": 30,
+        "total": 30,
+        "valor": 1.0
+      },
+      "exactitud_por_criterio": {
+        "INC-EDAD": {
+          "columna": "edad",
+          "aciertos": 30,
+          "total": 30,
+          "valor": 1.0
+        },
+        "INC-DX": {
+          "columna": "diagnostico",
+          "aciertos": 30,
+          "total": 30,
+          "valor": 1.0
+        },
+        "INC-HBA1C": {
+          "columna": "hba1c",
+          "aciertos": 30,
+          "total": 30,
+          "valor": 1.0
+        },
+        "EXC-EMBARAZO": {
+          "columna": "embarazo",
+          "aciertos": 30,
+          "total": 30,
+          "valor": 1.0
+        },
+        "EXC-RENAL": {
+          "columna": "renal",
+          "aciertos": 30,
+          "total": 30,
+          "valor": 1.0
+        },
+        "EXC-INSULINA": {
+          "columna": "insulina",
+          "aciertos": 30,
+          "total": 30,
+          "valor": 1.0
+        },
+        "EXC-OTRO-ESTUDIO": {
+          "columna": "otro_estudio",
+          "aciertos": 30,
+          "total": 30,
+          "valor": 1.0
+        }
+      },
+      "tasa_citas_literales": {
+        "verificadas": 212,
+        "emitidas": 212,
+        "valor": 1.0
+      },
+      "fugas_pii": 0,
+      "latencia_mediana_ms": 2.6977,
+      "costo_usd_por_nota": 0.0
+    },
+    "desarrollo": {
+      "n_notas": 15,
+      "bloqueadas": 0,
+      "recall_candidatos": {
+        "vp": 6,
+        "total_reales": 6,
+        "valor": 1.0,
+        "wilson_95": [
+          0.6097,
+          1.0
+        ]
+      },
+      "falsos_negativos_criticos": 0,
+      "matriz_confusion_3x3": {
+        "candidato": {
+          "candidato": 6,
+          "no_candidato": 0,
+          "revisar": 0
+        },
+        "no_candidato": {
+          "candidato": 0,
+          "no_candidato": 7,
+          "revisar": 0
+        },
+        "revisar": {
+          "candidato": 0,
+          "no_candidato": 0,
+          "revisar": 2
+        }
+      },
+      "precision_candidato": {
+        "vp": 6,
+        "fp": 0,
+        "total_predichos": 6,
+        "valor": 1.0
+      },
+      "tasa_revisar": {
+        "conteo": 2,
+        "total": 15,
+        "valor": 0.1333
+      },
+      "exactitud_resultado": {
+        "aciertos": 15,
+        "total": 15,
+        "valor": 1.0
+      },
+      "exactitud_por_criterio": {
+        "INC-EDAD": {
+          "columna": "edad",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "INC-DX": {
+          "columna": "diagnostico",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "INC-HBA1C": {
+          "columna": "hba1c",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "EXC-EMBARAZO": {
+          "columna": "embarazo",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "EXC-RENAL": {
+          "columna": "renal",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "EXC-INSULINA": {
+          "columna": "insulina",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "EXC-OTRO-ESTUDIO": {
+          "columna": "otro_estudio",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        }
+      },
+      "tasa_citas_literales": {
+        "verificadas": 108,
+        "emitidas": 108,
+        "valor": 1.0
+      },
+      "fugas_pii": 0,
+      "latencia_mediana_ms": 3.1613,
+      "costo_usd_por_nota": 0.0
+    },
+    "contraste": {
+      "n_notas": 15,
+      "bloqueadas": 0,
+      "recall_candidatos": {
+        "vp": 4,
+        "total_reales": 4,
+        "valor": 1.0,
+        "wilson_95": [
+          0.5101,
+          1.0
+        ]
+      },
+      "falsos_negativos_criticos": 0,
+      "matriz_confusion_3x3": {
+        "candidato": {
+          "candidato": 4,
+          "no_candidato": 0,
+          "revisar": 0
+        },
+        "no_candidato": {
+          "candidato": 0,
+          "no_candidato": 7,
+          "revisar": 0
+        },
+        "revisar": {
+          "candidato": 0,
+          "no_candidato": 0,
+          "revisar": 4
+        }
+      },
+      "precision_candidato": {
+        "vp": 4,
+        "fp": 0,
+        "total_predichos": 4,
+        "valor": 1.0
+      },
+      "tasa_revisar": {
+        "conteo": 4,
+        "total": 15,
+        "valor": 0.2667
+      },
+      "exactitud_resultado": {
+        "aciertos": 15,
+        "total": 15,
+        "valor": 1.0
+      },
+      "exactitud_por_criterio": {
+        "INC-EDAD": {
+          "columna": "edad",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "INC-DX": {
+          "columna": "diagnostico",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "INC-HBA1C": {
+          "columna": "hba1c",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "EXC-EMBARAZO": {
+          "columna": "embarazo",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "EXC-RENAL": {
+          "columna": "renal",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "EXC-INSULINA": {
+          "columna": "insulina",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "EXC-OTRO-ESTUDIO": {
+          "columna": "otro_estudio",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        }
+      },
+      "tasa_citas_literales": {
+        "verificadas": 104,
+        "emitidas": 104,
+        "valor": 1.0
+      },
+      "fugas_pii": 0,
+      "latencia_mediana_ms": 2.5969,
+      "costo_usd_por_nota": 0.0
+    }
+  },
+  "baseline": {
+    "total": {
+      "n_notas": 30,
+      "bloqueadas": 0,
+      "recall_candidatos": {
+        "vp": 0,
+        "total_reales": 10,
+        "valor": 0.0,
+        "wilson_95": [
+          0.0,
+          0.2775
+        ]
+      },
+      "falsos_negativos_criticos": 10,
+      "matriz_confusion_3x3": {
+        "candidato": {
+          "candidato": 0,
+          "no_candidato": 10,
+          "revisar": 0
+        },
+        "no_candidato": {
+          "candidato": 0,
+          "no_candidato": 14,
+          "revisar": 0
+        },
+        "revisar": {
+          "candidato": 0,
+          "no_candidato": 6,
+          "revisar": 0
+        }
+      },
+      "precision_candidato": {
+        "vp": 0,
+        "fp": 0,
+        "total_predichos": 0,
+        "valor": null
+      },
+      "tasa_revisar": {
+        "conteo": 0,
+        "total": 30,
+        "valor": 0.0
+      },
+      "exactitud_resultado": {
+        "aciertos": 14,
+        "total": 30,
+        "valor": 0.4667
+      },
+      "exactitud_por_criterio": {
+        "INC-EDAD": {
+          "columna": "edad",
+          "aciertos": 30,
+          "total": 30,
+          "valor": 1.0
+        },
+        "INC-DX": {
+          "columna": "diagnostico",
+          "aciertos": 26,
+          "total": 30,
+          "valor": 0.8667
+        },
+        "INC-HBA1C": {
+          "columna": "hba1c",
+          "aciertos": 30,
+          "total": 30,
+          "valor": 1.0
+        },
+        "EXC-EMBARAZO": {
+          "columna": "embarazo",
+          "aciertos": 1,
+          "total": 30,
+          "valor": 0.0333
+        },
+        "EXC-RENAL": {
+          "columna": "renal",
+          "aciertos": 27,
+          "total": 30,
+          "valor": 0.9
+        },
+        "EXC-INSULINA": {
+          "columna": "insulina",
+          "aciertos": 2,
+          "total": 30,
+          "valor": 0.0667
+        },
+        "EXC-OTRO-ESTUDIO": {
+          "columna": "otro_estudio",
+          "aciertos": 2,
+          "total": 30,
+          "valor": 0.0667
+        }
+      },
+      "tasa_citas_literales": {
+        "verificadas": 154,
+        "emitidas": 154,
+        "valor": 1.0
+      },
+      "fugas_pii": 0,
+      "latencia_mediana_ms": 0.1496,
+      "costo_usd_por_nota": 0.0
+    },
+    "desarrollo": {
+      "n_notas": 15,
+      "bloqueadas": 0,
+      "recall_candidatos": {
+        "vp": 0,
+        "total_reales": 6,
+        "valor": 0.0,
+        "wilson_95": [
+          0.0,
+          0.3903
+        ]
+      },
+      "falsos_negativos_criticos": 6,
+      "matriz_confusion_3x3": {
+        "candidato": {
+          "candidato": 0,
+          "no_candidato": 6,
+          "revisar": 0
+        },
+        "no_candidato": {
+          "candidato": 0,
+          "no_candidato": 7,
+          "revisar": 0
+        },
+        "revisar": {
+          "candidato": 0,
+          "no_candidato": 2,
+          "revisar": 0
+        }
+      },
+      "precision_candidato": {
+        "vp": 0,
+        "fp": 0,
+        "total_predichos": 0,
+        "valor": null
+      },
+      "tasa_revisar": {
+        "conteo": 0,
+        "total": 15,
+        "valor": 0.0
+      },
+      "exactitud_resultado": {
+        "aciertos": 7,
+        "total": 15,
+        "valor": 0.4667
+      },
+      "exactitud_por_criterio": {
+        "INC-EDAD": {
+          "columna": "edad",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "INC-DX": {
+          "columna": "diagnostico",
+          "aciertos": 14,
+          "total": 15,
+          "valor": 0.9333
+        },
+        "INC-HBA1C": {
+          "columna": "hba1c",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "EXC-EMBARAZO": {
+          "columna": "embarazo",
+          "aciertos": 0,
+          "total": 15,
+          "valor": 0.0
+        },
+        "EXC-RENAL": {
+          "columna": "renal",
+          "aciertos": 14,
+          "total": 15,
+          "valor": 0.9333
+        },
+        "EXC-INSULINA": {
+          "columna": "insulina",
+          "aciertos": 2,
+          "total": 15,
+          "valor": 0.1333
+        },
+        "EXC-OTRO-ESTUDIO": {
+          "columna": "otro_estudio",
+          "aciertos": 1,
+          "total": 15,
+          "valor": 0.0667
+        }
+      },
+      "tasa_citas_literales": {
+        "verificadas": 79,
+        "emitidas": 79,
+        "valor": 1.0
+      },
+      "fugas_pii": 0,
+      "latencia_mediana_ms": 0.1633,
+      "costo_usd_por_nota": 0.0
+    },
+    "contraste": {
+      "n_notas": 15,
+      "bloqueadas": 0,
+      "recall_candidatos": {
+        "vp": 0,
+        "total_reales": 4,
+        "valor": 0.0,
+        "wilson_95": [
+          0.0,
+          0.4899
+        ]
+      },
+      "falsos_negativos_criticos": 4,
+      "matriz_confusion_3x3": {
+        "candidato": {
+          "candidato": 0,
+          "no_candidato": 4,
+          "revisar": 0
+        },
+        "no_candidato": {
+          "candidato": 0,
+          "no_candidato": 7,
+          "revisar": 0
+        },
+        "revisar": {
+          "candidato": 0,
+          "no_candidato": 4,
+          "revisar": 0
+        }
+      },
+      "precision_candidato": {
+        "vp": 0,
+        "fp": 0,
+        "total_predichos": 0,
+        "valor": null
+      },
+      "tasa_revisar": {
+        "conteo": 0,
+        "total": 15,
+        "valor": 0.0
+      },
+      "exactitud_resultado": {
+        "aciertos": 7,
+        "total": 15,
+        "valor": 0.4667
+      },
+      "exactitud_por_criterio": {
+        "INC-EDAD": {
+          "columna": "edad",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "INC-DX": {
+          "columna": "diagnostico",
+          "aciertos": 12,
+          "total": 15,
+          "valor": 0.8
+        },
+        "INC-HBA1C": {
+          "columna": "hba1c",
+          "aciertos": 15,
+          "total": 15,
+          "valor": 1.0
+        },
+        "EXC-EMBARAZO": {
+          "columna": "embarazo",
+          "aciertos": 1,
+          "total": 15,
+          "valor": 0.0667
+        },
+        "EXC-RENAL": {
+          "columna": "renal",
+          "aciertos": 13,
+          "total": 15,
+          "valor": 0.8667
+        },
+        "EXC-INSULINA": {
+          "columna": "insulina",
+          "aciertos": 0,
+          "total": 15,
+          "valor": 0.0
+        },
+        "EXC-OTRO-ESTUDIO": {
+          "columna": "otro_estudio",
+          "aciertos": 1,
+          "total": 15,
+          "valor": 0.0667
+        }
+      },
+      "tasa_citas_literales": {
+        "verificadas": 75,
+        "emitidas": 75,
+        "valor": 1.0
+      },
+      "fugas_pii": 0,
+      "latencia_mediana_ms": 0.1495,
+      "costo_usd_por_nota": 0.0
+    }
+  }
+}

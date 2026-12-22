@@ -4,23 +4,30 @@ import argparse
 import json
 from collections.abc import Sequence
 from pathlib import Path
+import time
 from typing import Any
 
-from asistente.config import MAX_PALABRAS_AVISO
-from asistente.contrato import ResumenPII
-from asistente.io import cargar_notas
+from asistente.baseline import evaluar_baseline
+from asistente.config import ESTUDIO_ID, FECHA_REFERENCIA, MAX_PALABRAS_AVISO
+from asistente.contrato import ResultadoPacienteOut, ResumenPII
+from asistente.evaluacion.errores import generar_reporte_errores
+from asistente.evaluacion.metricas import (
+    calcular_metricas_por_particion,
+    particionar_notas,
+)
+from asistente.io import cargar_etiquetas, cargar_notas
 from asistente.pipeline import procesar_notas
 from asistente.privacidad.redactor import redactar_nota
 from asistente.privacidad.verificador_pii import tiene_residuo_pii
 from asistente.registro import listar_acciones, registrar_accion
 
-_BLOQUES_PENDIENTES: dict[str, str] = {
-    "evaluar": "B5",
-}
 ENTRADA_POR_DEFECTO = "data/raw/notas_clinicas.csv"
+ETIQUETAS_POR_DEFECTO = "data/raw/etiquetas.csv"
 SALIDA_REDACTAR_POR_DEFECTO = "outputs/redactado.json"
 SALIDA_RESULTADOS_POR_DEFECTO = "outputs/resultados.json"
 SALIDA_AVISOS_POR_DEFECTO = "outputs/avisos.json"
+SALIDA_METRICAS_POR_DEFECTO = "outputs/metricas.json"
+SALIDA_ERRORES_POR_DEFECTO = "outputs/errores.md"
 REGISTRO_ACCIONES_POR_DEFECTO = "outputs/registro_acciones.jsonl"
 
 
@@ -38,10 +45,14 @@ def _crear_parser() -> argparse.ArgumentParser:
     )
     redactar.add_argument("--entrada", default=ENTRADA_POR_DEFECTO)
     redactar.add_argument("--salida", default=SALIDA_REDACTAR_POR_DEFECTO)
-    subparsers.add_parser(
+    evaluar = subparsers.add_parser(
         "evaluar",
-        help="Evalúa criterios EST-01 y genera métricas (pendiente: B5).",
+        help="Evalúa asistente y baseline sobre notas etiquetadas y genera métricas.",
     )
+    evaluar.add_argument("--entrada", default=ENTRADA_POR_DEFECTO)
+    evaluar.add_argument("--etiquetas", default=ETIQUETAS_POR_DEFECTO)
+    evaluar.add_argument("--metricas", default=SALIDA_METRICAS_POR_DEFECTO)
+    evaluar.add_argument("--errores", default=SALIDA_ERRORES_POR_DEFECTO)
     avisos = subparsers.add_parser(
         "avisos",
         help="Procesa notas y genera resultados y avisos breves para médicos.",
@@ -239,18 +250,162 @@ def _ejecutar_accion(args: argparse.Namespace) -> int:
     return 0
 
 
+def _fmt_prop(valor: float | None) -> str:
+    """Formatea una proporción opcional como porcentaje compacto."""
+    return "N/A" if valor is None else f"{valor * 100:.1f}%"
+
+
+def _ejecutar_evaluar(
+    entrada: str,
+    etiquetas_ruta: str,
+    metricas_salida: str,
+    errores_salida: str,
+) -> int:
+    """Evalúa asistente vs. baseline, guarda métricas/errores e imprime tabla compacta."""
+    ruta_entrada = Path(entrada)
+    ruta_etiquetas = Path(etiquetas_ruta)
+    if not ruta_entrada.is_file():
+        print(f"No se encontró el archivo de entrada: {ruta_entrada}")
+        return 2
+    if not ruta_etiquetas.is_file():
+        print(f"No se encontró el archivo de etiquetas: {ruta_etiquetas}")
+        return 2
+
+    notas = cargar_notas(ruta_entrada)
+    etiquetas = cargar_etiquetas(ruta_etiquetas)
+    notas_por_id = {n.nota_id: n for n in notas}
+    etiquetas_por_nota = {e.nota_id: e for e in etiquetas}
+
+    faltantes_id = sorted(set(etiquetas_por_nota.keys()) - set(notas_por_id.keys()))
+    if faltantes_id:
+        print("Faltan notas referenciadas en etiquetas: " + ", ".join(faltantes_id))
+        return 2
+
+    ids_ordenados = sorted(etiquetas_por_nota.keys())
+    particiones = particionar_notas(ids_ordenados)
+
+    pred_asistente: list[ResultadoPacienteOut] = []
+    latencias_asistente_ms: dict[str, float] = {}
+    generado_en_iso = ""
+    for nota_id in ids_ordenados:
+        nota = notas_por_id[nota_id]
+        t0 = time.perf_counter()
+        ejecucion = procesar_notas([nota])
+        t1 = time.perf_counter()
+        if not generado_en_iso:
+            generado_en_iso = ejecucion.generado_en.replace(microsecond=0).isoformat()
+        pred_asistente.append(ejecucion.pacientes[0])
+        latencias_asistente_ms[nota_id] = (t1 - t0) * 1000.0
+
+    pred_baseline: list[ResultadoPacienteOut] = []
+    latencias_baseline_ms: dict[str, float] = {}
+    for paciente in pred_asistente:
+        t0 = time.perf_counter()
+        res_base = evaluar_baseline([paciente])[0]
+        t1 = time.perf_counter()
+        pred_baseline.append(res_base)
+        latencias_baseline_ms[paciente.nota_id] = (t1 - t0) * 1000.0
+
+    metricas_asistente = calcular_metricas_por_particion(
+        pred_asistente,
+        etiquetas_por_nota,
+        particiones,
+        latencias_por_nota_ms=latencias_asistente_ms,
+    )
+    metricas_baseline = calcular_metricas_por_particion(
+        pred_baseline,
+        etiquetas_por_nota,
+        particiones,
+        latencias_por_nota_ms=latencias_baseline_ms,
+    )
+
+    contenido_errores, _, _ = generar_reporte_errores(
+        pred_asistente,
+        pred_baseline,
+        etiquetas_por_nota,
+        particiones,
+    )
+
+    payload_metricas: dict[str, Any] = {
+        "estudio": ESTUDIO_ID,
+        "fecha_referencia": FECHA_REFERENCIA.isoformat(),
+        "generado_en": generado_en_iso,
+        "n_notas_etiquetadas": len(ids_ordenados),
+        "particiones": {
+            "metodo": "sha256_orden_determinista",
+            "desarrollo": [nid for nid in ids_ordenados if particiones[nid] == "desarrollo"],
+            "contraste": [nid for nid in ids_ordenados if particiones[nid] == "contraste"],
+        },
+        "asistente": metricas_asistente,
+        "baseline": metricas_baseline,
+    }
+    texto_metricas = json.dumps(payload_metricas, ensure_ascii=False, indent=2) + "\n"
+
+    # Fallo cerrado ante cualquier residuo PII en artefactos de salida.
+    if tiene_residuo_pii(texto_metricas) or tiene_residuo_pii(contenido_errores):
+        print("Bloqueo de seguridad: residuo PII detectado en salida de evaluación.")
+        return 1
+
+    ruta_metricas = Path(metricas_salida)
+    ruta_metricas.parent.mkdir(parents=True, exist_ok=True)
+    ruta_metricas.write_text(texto_metricas, encoding="utf-8")
+
+    ruta_errores = Path(errores_salida)
+    ruta_errores.parent.mkdir(parents=True, exist_ok=True)
+    ruta_errores.write_text(contenido_errores, encoding="utf-8")
+
+    print(
+        f"{'Sistema':<10} {'Partición':<11} {'N':>3} {'Recall (IC95%)':<22} "
+        f"{'Prec.':>7} {'Revisar':>11} {'FNC':>4} {'Citas':>7} {'Lat(ms)':>8}"
+    )
+    print("-" * 92)
+    for nombre, met in (("asistente", metricas_asistente), ("baseline", metricas_baseline)):
+        for part in ("total", "desarrollo", "contraste"):
+            m = met[part]
+            rc = m["recall_candidatos"]
+            wi, ws = rc["wilson_95"]
+            recall_str = (
+                f"{rc['vp']}/{rc['total_reales']} [{wi:.2f},{ws:.2f}]"
+            )
+            prec_str = _fmt_prop(m["precision_candidato"]["valor"])
+            tr = m["tasa_revisar"]
+            rev_str = f"{tr['conteo']}/{tr['total']}"
+            citas_str = _fmt_prop(m["tasa_citas_literales"]["valor"])
+            lat = m["latencia_mediana_ms"]
+            lat_str = "N/A" if lat is None else f"{lat:.2f}"
+            print(
+                f"{nombre:<10} {part:<11} {m['n_notas']:>3} {recall_str:<22} "
+                f"{prec_str:>7} {rev_str:>11} {m['falsos_negativos_criticos']:>4} "
+                f"{citas_str:>7} {lat_str:>8}"
+            )
+
+    tot_a = metricas_asistente["total"]
+    print("-" * 92)
+    print(f"CA1 (FN críticos asistente): {tot_a['falsos_negativos_criticos']}")
+    print(
+        f"CA2 (citas literales asistente): {tot_a['tasa_citas_literales']['verificadas']}/"
+        f"{tot_a['tasa_citas_literales']['emitidas']} "
+        f"({_fmt_prop(tot_a['tasa_citas_literales']['valor'])})"
+    )
+    print(f"Fugas PII (asistente): {tot_a['fugas_pii']}")
+    print(f"Métricas escritas en: {ruta_metricas}")
+    print(f"Errores escritos en: {ruta_errores}")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
-    """Punto de entrada del CLI; `redactar`, `avisos` y `accion` operativos."""
+    """Punto de entrada del CLI; los 4 subcomandos están operativos."""
     parser = _crear_parser()
     args = parser.parse_args(argv)
     if args.comando == "redactar":
         return _ejecutar_redactar(args.entrada, args.salida)
+    if args.comando == "evaluar":
+        return _ejecutar_evaluar(
+            args.entrada, args.etiquetas, args.metricas, args.errores
+        )
     if args.comando == "avisos":
         return _ejecutar_avisos(args.entrada, args.resultados, args.salida)
     if args.comando == "accion":
         return _ejecutar_accion(args)
-    bloque = _BLOQUES_PENDIENTES[args.comando]
-    print(
-        f"Subcomando '{args.comando}' pendiente: se implementará en el bloque {bloque}."
-    )
-    return 0
+    parser.error(f"Subcomando no reconocido: {args.comando}")
+    return 2
