@@ -24,6 +24,7 @@ _PATRON_DM2 = re.compile(
     r"diabetes[ \t]+(?:mellitus[ \t]+)?tipo[ \t]*2|"
     r"DM[ \t]+tipo[ \t]*2|"
     r"DMT[ \t]*2|"
+    r"DM[ \t]*II|"
     r"DM[ \t]*2|"
     r"E11(?:\.\d+)?"
     r")\b",

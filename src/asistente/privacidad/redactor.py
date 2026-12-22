@@ -46,8 +46,8 @@ _RE_CORREO = re.compile(r"[\w.%+\-]+@[\w\-]+(?:\.[\w\-]+)+")
 # --------------------------------------------------------------------------
 # RUT (sin validar dígito verificador)
 # --------------------------------------------------------------------------
-_RUT_PUNTOS = r"(?<![\d.])\d{1,2}\.\d{3}\.\d{3}(?:\s?-\s?[\dkK]|\s[\dkK](?!\w))?(?!\w)"
-_RUT_GUION = r"(?<![\d.])(?:\d{7,8}|\d{1,2}[ ]\d{3}[ ]\d{3})\s?-\s?[\dkK](?!\w)"
+_RUT_PUNTOS = r"(?<![\d.])\d{1,2}\.\d{3}\.\d{3}(?:[ \t]{0,3}[-–][ \t]{0,3}[\dkK]|\s[\dkK](?!\w))?(?!\w)"
+_RUT_GUION = r"(?<![\d.])(?:\d{7,8}|\d{1,2}[ ]\d{3}[ ]\d{3})[ \t]{0,3}[-–][ \t]{0,3}[\dkK](?!\w)"
 _RE_RUT = re.compile(
     rf"(?i:\b(?:rut|run)\b)[ \t:.\-]*(?:{_RUT_PUNTOS}|{_RUT_GUION}|\d[\d.\-]{{6,}}[\dkK])"
     rf"|{_RUT_PUNTOS}|{_RUT_GUION}"
@@ -108,6 +108,15 @@ _RE_NOMBRE_TITULO = re.compile(
 _RE_NOMBRE_CONTEXTO = re.compile(
     rf"{_CONTEXTO}(?:\s*[:\-]\s*|\s+)(?!(?:{_NO_NOMBRE})\b)(?P<n>{_SECUENCIA_NOMBRE})"
 )
+_PALABRA_NOMBRE_ANY = (
+    rf"(?:[{_MAY}]\.|[{_MAY}{_MIN}]+(?:[-'’][{_MAY}{_MIN}]+)*)"
+)
+_EXCL_TITULO_ANY = r"(?i:(?:sin|no|con|tel|cel|fono|correo|dato)\b)"
+_RE_NOMBRE_TITULO_ANY = re.compile(
+    rf"(?i:\b(?:(?:sr|sra|srta|dr|dra)\.|(?:contacto|nombre(?:\s+completo)?)\s*:))"
+    rf"[ \t]+(?!{_EXCL_TITULO_ANY})(?!(?:{_NO_NOMBRE})\b)"
+    rf"(?P<n>{_PALABRA_NOMBRE_ANY}(?:[ \t]+(?!{_EXCL_TITULO_ANY})(?!(?:{_NO_NOMBRE})\b){_PALABRA_NOMBRE_ANY})?)"
+)
 _RE_CORRIDA_MAYUSCULAS = re.compile(
     rf"{_PALABRA_NOMBRE}(?:[ \t]+{_PARTICULAS}{_PALABRA_NOMBRE})*"
 )
@@ -167,7 +176,7 @@ def _detectar_spans(texto: str) -> list[Span]:
     for patron in _RE_TELEFONO:
         for m in patron.finditer(texto):
             _agregar(spans, m.start(), m.end(), "TELEFONO")
-    for patron in (_RE_NOMBRE_TITULO, _RE_NOMBRE_CONTEXTO):
+    for patron in (_RE_NOMBRE_TITULO, _RE_NOMBRE_CONTEXTO, _RE_NOMBRE_TITULO_ANY):
         for m in patron.finditer(texto):
             _agregar(spans, m.start("n"), m.end("n"), "NOMBRE")
     for corrida in _RE_CORRIDA_MAYUSCULAS.finditer(texto):

@@ -7,6 +7,7 @@ import re
 from asistente.config import UMBRALES
 from asistente.contrato import CriterioEvaluado, EstadoCriterio
 from asistente.extraccion.negacion import (
+    alarma_tras_adversativa,
     es_experimentador_no_paciente,
     es_hipotetico,
     es_historico_o_suspendido,
@@ -17,10 +18,15 @@ from asistente.extraccion.negacion import (
 )
 
 _PATRON_VFG = re.compile(
-    r"\b(?:VFG|eGFR|TFG|filtraci[oó]n[ \t]+glomerular(?:[ \t]+estimada)?)"
+    r"\b(?:VFG|eGFR|TFGe|TFG|filtraci[oó]n[ \t]+glomerular(?:[ \t]+estimada)?)"
     r"(?:[ \t]*(?:estimada|de|es|:|=))*[ \t]*"
     r"(?P<op><=|>=|<|>)?[ \t]*(?P<val>\d{1,3}(?:[.,]\d{1,2})?)"
     r"(?:[ \t]*mL/min(?:/1[.,]73[ \t]*m[²2])?)?",
+    re.IGNORECASE,
+)
+
+_PATRON_ALARMA_RENAL = re.compile(
+    r"creatinina[ \t]+(?:elevad|alta|aumentad)|proteinuria|albuminuria|nefropat|VFG[ \t]+(?:baja|disminuid|alterad)",
     re.IGNORECASE,
 )
 
@@ -149,6 +155,20 @@ def extraer_renal(texto_redactado: str) -> CriterioEvaluado:
                 origen="reglas",
             )
         cita, c_ini, c_fin = verificada
+        if estado == "no_cumple" and alarma_tras_adversativa(
+            texto_redactado, fin, _PATRON_ALARMA_RENAL
+        ):
+            return CriterioEvaluado(
+                id="EXC-RENAL",
+                tipo="exclusion",
+                estado="sin_info",
+                valor=None,
+                cita=cita,
+                inicio=c_ini,
+                fin=c_fin,
+                confianza="baja",
+                origen="reglas",
+            )
         return CriterioEvaluado(
             id="EXC-RENAL",
             tipo="exclusion",
@@ -177,6 +197,20 @@ def extraer_renal(texto_redactado: str) -> CriterioEvaluado:
                 origen="reglas",
             )
         cita, c_ini, c_fin = verificada
+        if estado == "no_cumple" and alarma_tras_adversativa(
+            texto_redactado, fin, _PATRON_ALARMA_RENAL
+        ):
+            return CriterioEvaluado(
+                id="EXC-RENAL",
+                tipo="exclusion",
+                estado="sin_info",
+                valor=None,
+                cita=cita,
+                inicio=c_ini,
+                fin=c_fin,
+                confianza="baja",
+                origen="reglas",
+            )
         return CriterioEvaluado(
             id="EXC-RENAL",
             tipo="exclusion",

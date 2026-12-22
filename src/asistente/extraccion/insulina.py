@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import re
 
-from asistente.contrato import CriterioEvaluado
+from asistente.contrato import Confianza, CriterioEvaluado
 from asistente.extraccion.negacion import (
     es_experimentador_no_paciente,
     es_hipotetico,
     es_historico_o_suspendido,
     esta_negado,
+    tiene_doble_negacion,
     verificar_y_extraer_clausula,
 )
 
@@ -19,7 +20,9 @@ _PATRON_INSULINA = re.compile(
     r"insulinizad[oa]|"
     r"insulina(?:[ \t]+(?:glargina|detemir|degludec|NPH|regular|cristalina|"
     r"lispro|aspart|glulisina|basal|prandial|r[aá]pida|ultralenta|lenta|intermedia))?"
-    r")\b",
+    r")\b|"
+    r"\binsul\.(?:[ \t]+(?:glargina|detemir|degludec|NPH|regular|cristalina|"
+    r"lispro|aspart|glulisina|basal|prandial|r[aá]pida|ultralenta|lenta|intermedia)\b)?",
     re.IGNORECASE,
 )
 
@@ -107,6 +110,14 @@ def extraer_insulina(texto_redactado: str) -> CriterioEvaluado:
                 origen="reglas",
             )
         cita, c_ini, c_fin = verificada
+        conf: Confianza = (
+            "baja"
+            if any(
+                tiene_doble_negacion(texto_redactado, a_ini, a_fin)
+                for a_ini, a_fin in afirmativos
+            )
+            else "alta"
+        )
         return CriterioEvaluado(
             id="EXC-INSULINA",
             tipo="exclusion",
@@ -115,7 +126,7 @@ def extraer_insulina(texto_redactado: str) -> CriterioEvaluado:
             cita=cita,
             inicio=c_ini,
             fin=c_fin,
-            confianza="alta",
+            confianza=conf,
             origen="reglas",
         )
 

@@ -1,7 +1,7 @@
 {
   "estudio": "EST-01",
   "fecha_referencia": "2026-12-16",
-  "generado_en": "2026-12-22T19:34:40-03:00",
+  "generado_en": "2026-12-22T20:11:28-03:00",
   "n_notas_etiquetadas": 30,
   "particiones": {
     "metodo": "sha256_orden_determinista",
@@ -137,7 +137,7 @@
         "valor": 1.0
       },
       "fugas_pii": 0,
-      "latencia_mediana_ms": 2.6977,
+      "latencia_mediana_ms": 3.1884,
       "costo_usd_por_nota": 0.0
     },
     "desarrollo": {
@@ -236,7 +236,7 @@
         "valor": 1.0
       },
       "fugas_pii": 0,
-      "latencia_mediana_ms": 3.1613,
+      "latencia_mediana_ms": 3.2653,
       "costo_usd_por_nota": 0.0
     },
     "contraste": {
@@ -335,7 +335,7 @@
         "valor": 1.0
       },
       "fugas_pii": 0,
-      "latencia_mediana_ms": 2.5969,
+      "latencia_mediana_ms": 3.1114,
       "costo_usd_por_nota": 0.0
     }
   },
@@ -436,7 +436,7 @@
         "valor": 1.0
       },
       "fugas_pii": 0,
-      "latencia_mediana_ms": 0.1496,
+      "latencia_mediana_ms": 0.1554,
       "costo_usd_por_nota": 0.0
     },
     "desarrollo": {
@@ -535,7 +535,7 @@
         "valor": 1.0
       },
       "fugas_pii": 0,
-      "latencia_mediana_ms": 0.1633,
+      "latencia_mediana_ms": 0.1561,
       "costo_usd_por_nota": 0.0
     },
     "contraste": {
@@ -634,7 +634,7 @@
         "valor": 1.0
       },
       "fugas_pii": 0,
-      "latencia_mediana_ms": 0.1495,
+      "latencia_mediana_ms": 0.1515,
       "costo_usd_por_nota": 0.0
     }
   }

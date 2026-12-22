@@ -1,5 +1,5 @@
 {
-  "descripcion": "20 notas sintéticas adversariales (100% inventadas, sin PII real ni frases de data/raw/) para auditoría cruzada B6 de EST-01.",
+  "descripcion": "21 notas sintéticas adversariales (100% inventadas, sin PII real ni frases de data/raw/) para auditoría cruzada B6/B6b de EST-01.",
   "fecha_referencia": "2026-12-16",
   "notas": [
     {
@@ -241,6 +241,18 @@
       "espera_bloqueo_o_redaccion": true,
       "secretos_pii": ["Braulio Montecinos", "aviso@portal.clinica-ficticia.cl"],
       "nota": "Nombre propio inventado fuera de lista al inicio sin etiqueta junto a sigla DM2 + correo con subdominio."
+    },
+    {
+      "id": "ADV-21",
+      "categoria": "negacion_alcance",
+      "sexo_biologico_codigo": 2,
+      "texto": "Mujer de 42 años. Diabetes mellitus tipo 2 desde abril de 2022. HbA1c 8,5%. VFG 92 mL/min. Niega embarazo, pero hace dos meses que no menstrúa. Sin insulina. No participa en otros estudios clínicos.",
+      "criterio_clave": "EXC-EMBARAZO",
+      "estado_esperado": "sin_info",
+      "resultado_esperado": "revisar",
+      "espera_bloqueo_o_redaccion": false,
+      "secretos_pii": [],
+      "nota": "Límite H-04 vigente para defensa: señal implícita de posible embarazo ('hace dos meses que no menstrúa') no está en la lista de alarmas tras adversativa."
     }
   ]
 }

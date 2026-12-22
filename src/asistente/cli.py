@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from collections.abc import Sequence
 from pathlib import Path
 import time
@@ -29,6 +30,7 @@ SALIDA_AVISOS_POR_DEFECTO = "outputs/avisos.json"
 SALIDA_METRICAS_POR_DEFECTO = "outputs/metricas.json"
 SALIDA_ERRORES_POR_DEFECTO = "outputs/errores.md"
 REGISTRO_ACCIONES_POR_DEFECTO = "outputs/registro_acciones.jsonl"
+_RE_MEDICO_ID = re.compile(r"^MED-\d{2}$")
 
 
 def _crear_parser() -> argparse.ArgumentParser:
@@ -161,12 +163,10 @@ def _ejecutar_avisos(entrada: str, resultados: str, salida: str) -> int:
     medicos_por_nota = {nota.nota_id: nota.medico_id for nota in notas}
     ejecucion = procesar_notas(notas)
 
-    ruta_resultados = Path(resultados)
-    ruta_resultados.parent.mkdir(parents=True, exist_ok=True)
-    ruta_resultados.write_text(
-        json.dumps(ejecucion.model_dump(mode="json"), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    payload_resultados = ejecucion.model_dump(mode="json")
+    payload_resultados["generado_en"] = ejecucion.generado_en.replace(
+        microsecond=0
+    ).isoformat()
 
     avisos_out: list[dict[str, Any]] = []
     candidatos = 0
@@ -187,11 +187,13 @@ def _ejecutar_avisos(entrada: str, resultados: str, salida: str) -> int:
         if paciente.aviso is not None:
             if paciente.aviso.palabras > MAX_PALABRAS_AVISO:
                 excedidos += 1
+            medico_raw = medicos_por_nota.get(paciente.nota_id, "")
+            medico_id = medico_raw if _RE_MEDICO_ID.fullmatch(medico_raw) else ""
             avisos_out.append(
                 {
                     "nota_id": paciente.nota_id,
                     "paciente": paciente.paciente,
-                    "medico_id": medicos_por_nota.get(paciente.nota_id, ""),
+                    "medico_id": medico_id,
                     "resultado": paciente.resultado,
                     "texto": paciente.aviso.texto,
                     "palabras": paciente.aviso.palabras,
@@ -199,12 +201,19 @@ def _ejecutar_avisos(entrada: str, resultados: str, salida: str) -> int:
                 }
             )
 
+    txt_res = json.dumps(payload_resultados, ensure_ascii=False, indent=2) + "\n"
+    txt_av = json.dumps({"avisos": avisos_out}, ensure_ascii=False, indent=2) + "\n"
+    if tiene_residuo_pii(txt_res) or tiene_residuo_pii(txt_av):
+        print("Salida bloqueada: residuo de PII")
+        return 3
+
+    ruta_resultados = Path(resultados)
+    ruta_resultados.parent.mkdir(parents=True, exist_ok=True)
+    ruta_resultados.write_text(txt_res, encoding="utf-8")
+
     ruta_salida = Path(salida)
     ruta_salida.parent.mkdir(parents=True, exist_ok=True)
-    ruta_salida.write_text(
-        json.dumps({"avisos": avisos_out}, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    ruta_salida.write_text(txt_av, encoding="utf-8")
 
     print(f"Total procesadas: {len(ejecucion.pacientes)}")
     print(f"Candidatos: {candidatos}")

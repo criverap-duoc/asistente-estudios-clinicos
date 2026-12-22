@@ -546,7 +546,7 @@
       "texto": "No niega uso de insulina en domicilio.",
       "esperado_estado": "cumple",
       "esperado_valor": null,
-      "esperado_confianza": "alta",
+      "esperado_confianza": "baja",
       "requiere_cita": true
     },
     {

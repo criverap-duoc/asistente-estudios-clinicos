@@ -38,7 +38,8 @@ _PATRON_NEG_PRE = re.compile(
     r"niega|"
     r"nunca|"
     r"sin(?![ \t]+embargo\b)|"
-    r"no"
+    r"no|"
+    r"ni"
     r")\b",
     re.IGNORECASE,
 )
@@ -84,9 +85,9 @@ _PATRON_HISTORICO = re.compile(
     r"suspendi[oó]|suspendid[oa]|"
     r"dej[oó]|"
     r"descontinu[oó]|descontinuad[oa]|"
-    r"previ[oa]|previamente|"
-    r"anterior|anteriormente|"
-    r"pasad[oa]|"
+    r"previ[oa]s?|previamente|"
+    r"anterior(?:es)?|anteriormente|"
+    r"pasad[oa]s?|"
     r"antes[ \t]+usaba|"
     r"hace[ \t]+\d+[ \t]+años?[ \t]+us[oó]"
     r")\b",
@@ -341,6 +342,26 @@ def parsear_mes_anio_es(texto: str) -> tuple[int, int] | None:
 def calcular_meses_diferencia(anio: int, mes: int, fecha_ref: date) -> int:
     """Calcula la diferencia entera en meses calendario hasta `fecha_ref`."""
     return (fecha_ref.year - anio) * 12 + (fecha_ref.month - mes)
+
+
+_PATRON_ADVERSATIVA = re.compile(
+    r"\b(?:pero|aunque|sin[ \t]+embargo|salvo|excepto)\b",
+    re.IGNORECASE,
+)
+_PATRON_FIN_ORACION = re.compile(r"(?:\.(?!\d)|;|\n|\r)")
+
+
+def alarma_tras_adversativa(
+    texto: str, fin_match: int, patron_alarma: re.Pattern[str]
+) -> bool:
+    """Indica si tras una adversativa en la misma oración hay señal de alarma."""
+    m_fin = _PATRON_FIN_ORACION.search(texto, fin_match)
+    limite = m_fin.start() if m_fin is not None else len(texto)
+    ventana = texto[fin_match:limite]
+    m_adv = _PATRON_ADVERSATIVA.search(ventana)
+    if m_adv is None:
+        return False
+    return patron_alarma.search(ventana[m_adv.end() :]) is not None
 
 
 def parsear_decimal_es(valor_texto: str) -> float:

@@ -7,10 +7,12 @@ import re
 from asistente.config import UMBRALES
 from asistente.contrato import Confianza, CriterioEvaluado
 from asistente.extraccion.negacion import (
+    alarma_tras_adversativa,
     es_experimentador_no_paciente,
     es_hipotetico,
     es_historico_o_suspendido,
     esta_negado,
+    tiene_doble_negacion,
     verificar_y_extraer_clausula,
 )
 
@@ -31,7 +33,12 @@ _PATRON_SEMANAS_GESTACION = re.compile(
 )
 
 _PATRON_EMBARAZO_GRAL = re.compile(
-    r"\b(?:cursa[ \t]+(?:un[ \t]+)?embarazo|embarazad[oa]|gestante|embarazo)\b",
+    r"\b(?:cursa[ \t]+(?:un[ \t]+)?embarazo|embarazad[oa]|gestante|embarazo)\b|\bemb\.",
+    re.IGNORECASE,
+)
+
+_PATRON_ALARMA_EMBARAZO = re.compile(
+    r"retraso[ \t]+menstrual|amenorrea|atraso|beta[- ]?hcg|gestaci",
     re.IGNORECASE,
 )
 
@@ -176,6 +183,30 @@ def extraer_embarazo(
                 origen="reglas",
             )
         cita, c_ini, c_fin = verificada
+        if not positivo and alarma_tras_adversativa(
+            texto_redactado, fin, _PATRON_ALARMA_EMBARAZO
+        ):
+            return CriterioEvaluado(
+                id="EXC-EMBARAZO",
+                tipo="exclusion",
+                estado="sin_info",
+                valor=None,
+                cita=cita,
+                inicio=c_ini,
+                fin=c_fin,
+                confianza="baja",
+                origen="reglas",
+            )
+        conf: Confianza = (
+            "baja"
+            if positivo
+            and any(
+                tiene_doble_negacion(texto_redactado, m_ini, m_fin)
+                for m_pos, _, m_ini, m_fin in menciones
+                if m_pos
+            )
+            else "alta"
+        )
         return CriterioEvaluado(
             id="EXC-EMBARAZO",
             tipo="exclusion",
@@ -184,7 +215,7 @@ def extraer_embarazo(
             cita=cita,
             inicio=c_ini,
             fin=c_fin,
-            confianza="alta",
+            confianza=conf,
             origen="reglas",
         )
 

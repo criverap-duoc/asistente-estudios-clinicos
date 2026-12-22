@@ -16,7 +16,7 @@ from asistente.extraccion.negacion import (
 )
 
 _PATRON_HBA1C = re.compile(
-    r"\b(?:hemoglobina[ \t]+glic(?:osilad|ad)a|Hb[ \t]*A1c|A1c)\b",
+    r"\b(?:hemoglobina[ \t]+glic(?:osilad|ad)a|Hb[ \t]*A1c|A1c)\b|\bhemogl\.[ \t]*glic\.",
     re.IGNORECASE,
 )
 
@@ -43,7 +43,7 @@ _PATRON_PENDIENTE = re.compile(
 )
 
 _PATRON_HIST_PRE = re.compile(
-    r"\b(?:previa|previo|anterior|pasad[oa]|antigu[oa]|"
+    r"\b(?:previ[oa]s?|anterior(?:es)?|pasad[oa]s?|antigu[oa]|"
     r"hace[ \t]+(?:\d+|un|una)[ \t]+(?:mes(?:es)?|años?))\b",
     re.IGNORECASE,
 )
@@ -116,6 +116,13 @@ def extraer_hba1c(texto_redactado: str) -> CriterioEvaluado:
             continue
 
         _, s_fin = _limites_segmento_local(texto_redactado, ini, fin)
+        # N-4: permitir ':' inmediatamente tras el término (p. ej. "HbA1c: 8,4 %").
+        if (
+            s_fin < len(texto_redactado)
+            and texto_redactado[s_fin] == ":"
+            and not texto_redactado[fin:s_fin].strip()
+        ):
+            _, s_fin = _limites_segmento_local(texto_redactado, s_fin + 1, s_fin + 1)
         # No cruzar hacia otro 'HbA1c' / 'A1c' / 'glicemia' en el mismo subsegmento.
         cola = texto_redactado[fin:s_fin]
         m_sig_hba = _PATRON_HBA1C.search(cola)
@@ -140,6 +147,13 @@ def extraer_hba1c(texto_redactado: str) -> CriterioEvaluado:
 
         # Rechazar unidades distintas a % (p. ej. mg/dL, meses, años).
         cola_despues_val = cola[m_val.end() :]
+        if (
+            not m_val.group("pct")
+            and "." not in m_val.group("val")
+            and "," not in m_val.group("val")
+            and re.match(r"[ \t]*[.,][ \t]*\d", texto_redactado[fin + m_val.end() :])
+        ):
+            continue
         if not m_val.group("pct") and _PATRON_UNIDAD_EXCLUIDA.match(cola_despues_val):
             continue
         if not m_val.group("pct"):
