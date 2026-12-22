@@ -1,0 +1,674 @@
+{
+  "fecha_referencia": "2026-12-16",
+  "casos": [
+    {
+      "id": "EDAD-01",
+      "criterio": "INC-EDAD",
+      "sexo_biologico_codigo": 1,
+      "texto": "Paciente hombre de 40 años en control ambulatorio.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 40,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "EDAD-02",
+      "criterio": "INC-EDAD",
+      "sexo_biologico_codigo": 2,
+      "texto": "Mujer de 75 años acude a seguimiento de rutina.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 75,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "EDAD-03",
+      "criterio": "INC-EDAD",
+      "sexo_biologico_codigo": 1,
+      "texto": "Hombre de 39 años, consulta por control metabólico.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": 39,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "EDAD-04",
+      "criterio": "INC-EDAD",
+      "sexo_biologico_codigo": 2,
+      "texto": "Edad: 76. Control periódico sin novedades.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": 76,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "EDAD-05",
+      "criterio": "INC-EDAD",
+      "sexo_biologico_codigo": 2,
+      "texto": "Madre de 72 años con antecedentes crónicos. Paciente mujer de 54 años.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 54,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "EDAD-06",
+      "criterio": "INC-EDAD",
+      "sexo_biologico_codigo": 1,
+      "texto": "Diabetes diagnosticada hace 5 años. Desde hace 10 años con hipertensión.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": false
+    },
+    {
+      "id": "EDAD-07",
+      "criterio": "INC-EDAD",
+      "sexo_biologico_codigo": 1,
+      "texto": "Paciente de 48 años al inicio. En hoja siguiente refiere edad: 63 años.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": false
+    },
+    {
+      "id": "EDAD-08",
+      "criterio": "INC-EDAD",
+      "sexo_biologico_codigo": 2,
+      "texto": "Control por DM2 de 12 años de evolución. Madre de 72 años, paciente de 45 años.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 45,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+
+    {
+      "id": "DX-01",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 1,
+      "texto": "Antecedentes: DM2 diagnosticada en noviembre de 2025.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 13,
+      "esperado_confianza": "alta",
+      "esperado_cie10": "E11",
+      "requiere_cita": true
+    },
+    {
+      "id": "DX-02",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 2,
+      "texto": "Antecedentes: DMT2 diagnosticada en diciembre de 2025.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": 12,
+      "esperado_confianza": "baja",
+      "esperado_cie10": "E11",
+      "requiere_cita": true
+    },
+    {
+      "id": "DX-03",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 1,
+      "texto": "Antecedentes: diabetes tipo 2 diagnosticada en marzo de 2026.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": 9,
+      "esperado_confianza": "alta",
+      "esperado_cie10": "E11",
+      "requiere_cita": true
+    },
+    {
+      "id": "DX-04",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 2,
+      "texto": "Antecedentes: DM 2 desde 2019, dislipidemia.",
+      "esperado_estado": "cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "esperado_cie10": "E11",
+      "requiere_cita": true
+    },
+    {
+      "id": "DX-05",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 1,
+      "texto": "Antecedentes: diabetes mellitus tipo 2 desde 2025.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "esperado_cie10": "E11",
+      "requiere_cita": true
+    },
+    {
+      "id": "DX-06",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 1,
+      "texto": "Antecedentes: DM1 desde 2012, hipertensión arterial.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "esperado_cie10": null,
+      "requiere_cita": true
+    },
+    {
+      "id": "DX-07",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 2,
+      "texto": "Antecedente de diabetes gestacional en seguimiento.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "esperado_cie10": null,
+      "requiere_cita": true
+    },
+    {
+      "id": "DX-08",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 1,
+      "texto": "Prediabetes detectada en controles preventivos.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "esperado_cie10": null,
+      "requiere_cita": true
+    },
+    {
+      "id": "DX-09",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 2,
+      "texto": "Antecedentes familiares: madre con diabetes tipo 2 desde 2010.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "esperado_cie10": null,
+      "requiere_cita": false
+    },
+    {
+      "id": "DX-10",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 1,
+      "texto": "Diagnóstico E11 hace 2 años, en tratamiento oral.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 24,
+      "esperado_confianza": "alta",
+      "esperado_cie10": "E11",
+      "requiere_cita": true
+    },
+    {
+      "id": "DX-11",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 2,
+      "texto": "Antecedentes: DM tipo 2 recién diagnosticada.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "esperado_cie10": "E11",
+      "requiere_cita": true
+    },
+    {
+      "id": "DX-12",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 1,
+      "texto": "Antecedentes: diabetes mellitus tipo 2 en control regular, hipertensión arterial.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "esperado_cie10": "E11",
+      "requiere_cita": true
+    },
+    {
+      "id": "DX-13",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 1,
+      "texto": "Antecedentes: DM2, hipertensión arterial desde 2018.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "esperado_cie10": "E11",
+      "requiere_cita": true
+    },
+    {
+      "id": "DX-14",
+      "criterio": "INC-DX",
+      "sexo_biologico_codigo": 1,
+      "texto": "Antecedentes: DM2 hace 8 meses.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": 8,
+      "esperado_confianza": "alta",
+      "esperado_cie10": "E11",
+      "requiere_cita": true
+    },
+
+    {
+      "id": "HBA1C-01",
+      "criterio": "INC-HBA1C",
+      "sexo_biologico_codigo": 1,
+      "texto": "Laboratorio: HbA1c 7,5 %, colesterol LDL 98 mg/dL.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 7.5,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "HBA1C-02",
+      "criterio": "INC-HBA1C",
+      "sexo_biologico_codigo": 2,
+      "texto": "Exámenes: A1c 10.0% en control de laboratorio.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 10.0,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "HBA1C-03",
+      "criterio": "INC-HBA1C",
+      "sexo_biologico_codigo": 1,
+      "texto": "Hemoglobina glicosilada 7,4 % en muestra reciente.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": 7.4,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "HBA1C-04",
+      "criterio": "INC-HBA1C",
+      "sexo_biologico_codigo": 2,
+      "texto": "Meta HbA1c < 7,0 %; HbA1c actual 8,6 %.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 8.6,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "HBA1C-05",
+      "criterio": "INC-HBA1C",
+      "sexo_biologico_codigo": 1,
+      "texto": "Exámenes: HbA1c 68 mmol/mol.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": true
+    },
+    {
+      "id": "HBA1C-06",
+      "criterio": "INC-HBA1C",
+      "sexo_biologico_codigo": 2,
+      "texto": "HbA1c solicitada, pendiente de resultado.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": true
+    },
+    {
+      "id": "HBA1C-07",
+      "criterio": "INC-HBA1C",
+      "sexo_biologico_codigo": 1,
+      "texto": "HbA1c previa 6,7 % hace 6 meses, HbA1c actual 8,4 %.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 8.4,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "HBA1C-08",
+      "criterio": "INC-HBA1C",
+      "sexo_biologico_codigo": 2,
+      "texto": "HbA1c 6,9 %. En otro informe HbA1c 8,5 %.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": false
+    },
+    {
+      "id": "HBA1C-09",
+      "criterio": "INC-HBA1C",
+      "sexo_biologico_codigo": 1,
+      "texto": "Exámenes: glicemia en ayunas 162 mg/dL, colesterol LDL 90 mg/dL.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": false
+    },
+    {
+      "id": "HBA1C-10",
+      "criterio": "INC-HBA1C",
+      "sexo_biologico_codigo": 2,
+      "texto": "Meta HbA1c 7,0 % según guía clínica.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": false
+    },
+
+    {
+      "id": "EMB-01",
+      "criterio": "EXC-EMBARAZO",
+      "sexo_biologico_codigo": 1,
+      "texto": "Paciente hombre de 46 años. Sin hallazgos relevantes.",
+      "esperado_estado": "no_aplica",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "esperado_origen": "campo",
+      "requiere_cita": false
+    },
+    {
+      "id": "EMB-02",
+      "criterio": "EXC-EMBARAZO",
+      "sexo_biologico_codigo": 2,
+      "texto": "Paciente mujer de 50 años. Sin mención obstétrica.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "esperado_origen": "reglas",
+      "requiere_cita": false
+    },
+    {
+      "id": "EMB-03",
+      "criterio": "EXC-EMBARAZO",
+      "sexo_biologico_codigo": 2,
+      "texto": "Paciente mujer de 51 años. Control ambulatorio de rutina.",
+      "esperado_estado": "no_aplica",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "esperado_origen": "derivado",
+      "requiere_cita": false
+    },
+    {
+      "id": "EMB-04",
+      "criterio": "EXC-EMBARAZO",
+      "sexo_biologico_codigo": 2,
+      "texto": "Paciente mujer de 34 años. Cursa embarazo de 18 semanas.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 18,
+      "esperado_confianza": "alta",
+      "esperado_origen": "reglas",
+      "requiere_cita": true
+    },
+    {
+      "id": "EMB-05",
+      "criterio": "EXC-EMBARAZO",
+      "sexo_biologico_codigo": 2,
+      "texto": "Paciente mujer de 50 años. Test de embarazo negativo.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "esperado_origen": "reglas",
+      "requiere_cita": true
+    },
+    {
+      "id": "EMB-06",
+      "criterio": "EXC-EMBARAZO",
+      "sexo_biologico_codigo": 2,
+      "texto": "Paciente mujer de 42 años. Antecedente de diabetes gestacional previa.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "esperado_origen": "reglas",
+      "requiere_cita": false
+    },
+    {
+      "id": "EMB-07",
+      "criterio": "EXC-EMBARAZO",
+      "sexo_biologico_codigo": 2,
+      "texto": "Paciente mujer de 44 años. No está embarazada.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "esperado_origen": "reglas",
+      "requiere_cita": true
+    },
+    {
+      "id": "EMB-08",
+      "criterio": "EXC-EMBARAZO",
+      "sexo_biologico_codigo": 99,
+      "texto": "Paciente de 45 años en control crónico.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "esperado_origen": "reglas",
+      "requiere_cita": false
+    },
+    {
+      "id": "EMB-09",
+      "criterio": "EXC-EMBARAZO",
+      "sexo_biologico_codigo": 1,
+      "texto": "Paciente hombre de 42 años. Cursa embarazo de 10 semanas.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "esperado_origen": "reglas",
+      "requiere_cita": true
+    },
+
+    {
+      "id": "RENAL-01",
+      "criterio": "EXC-RENAL",
+      "sexo_biologico_codigo": 1,
+      "texto": "Función renal: VFG estimada 30 mL/min.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": 30,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "RENAL-02",
+      "criterio": "EXC-RENAL",
+      "sexo_biologico_codigo": 2,
+      "texto": "Laboratorio: eGFR 29,5 mL/min.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 29.5,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "RENAL-03",
+      "criterio": "EXC-RENAL",
+      "sexo_biologico_codigo": 1,
+      "texto": "Control: VFG < 30 mL/min.",
+      "esperado_estado": "cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "RENAL-04",
+      "criterio": "EXC-RENAL",
+      "sexo_biologico_codigo": 2,
+      "texto": "Paciente con ERC etapa 4 en seguimiento nefrológico.",
+      "esperado_estado": "cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "RENAL-05",
+      "criterio": "EXC-RENAL",
+      "sexo_biologico_codigo": 1,
+      "texto": "Función renal conservada, sin insuficiencia renal.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "RENAL-06",
+      "criterio": "EXC-RENAL",
+      "sexo_biologico_codigo": 2,
+      "texto": "Laboratorio: creatinina 1,1 mg/dL.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": false
+    },
+    {
+      "id": "RENAL-07",
+      "criterio": "EXC-RENAL",
+      "sexo_biologico_codigo": 1,
+      "texto": "TFG 18 mL/min, función renal normal.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": false
+    },
+    {
+      "id": "RENAL-08",
+      "criterio": "EXC-RENAL",
+      "sexo_biologico_codigo": 2,
+      "texto": "Niega diálisis. ERC etapa 2 estable.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+
+    {
+      "id": "INS-01",
+      "criterio": "EXC-INSULINA",
+      "sexo_biologico_codigo": 1,
+      "texto": "Medicamentos: metformina 850 mg, insulina NPH 14 UI cada noche.",
+      "esperado_estado": "cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "INS-02",
+      "criterio": "EXC-INSULINA",
+      "sexo_biologico_codigo": 2,
+      "texto": "No usa insulina.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "INS-03",
+      "criterio": "EXC-INSULINA",
+      "sexo_biologico_codigo": 1,
+      "texto": "No niega uso de insulina en domicilio.",
+      "esperado_estado": "cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "INS-04",
+      "criterio": "EXC-INSULINA",
+      "sexo_biologico_codigo": 2,
+      "texto": "Suspendió insulina hace 2 años por mejoría glicémica.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": true
+    },
+    {
+      "id": "INS-05",
+      "criterio": "EXC-INSULINA",
+      "sexo_biologico_codigo": 1,
+      "texto": "En caso de descompensación, evaluar inicio de insulina.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": true
+    },
+    {
+      "id": "INS-06",
+      "criterio": "EXC-INSULINA",
+      "sexo_biologico_codigo": 2,
+      "texto": "Sin insulina. Actualmente recibe insulina basal 10 UI.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": false
+    },
+    {
+      "id": "INS-07",
+      "criterio": "EXC-INSULINA",
+      "sexo_biologico_codigo": 1,
+      "texto": "Medicamentos: metformina 1000 mg cada 12 horas, losartán 50 mg.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": false
+    },
+    {
+      "id": "INS-08",
+      "criterio": "EXC-INSULINA",
+      "sexo_biologico_codigo": 2,
+      "texto": "No usa insulina, pero madre usa insulina glargina.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+
+    {
+      "id": "EST-01",
+      "criterio": "EXC-OTRO-ESTUDIO",
+      "sexo_biologico_codigo": 1,
+      "texto": "No participa en otros estudios clínicos.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "EST-02",
+      "criterio": "EXC-OTRO-ESTUDIO",
+      "sexo_biologico_codigo": 2,
+      "texto": "Participa actualmente en el estudio XYZ-99.",
+      "esperado_estado": "cumple",
+      "esperado_valor": null,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "EST-03",
+      "criterio": "EXC-OTRO-ESTUDIO",
+      "sexo_biologico_codigo": 1,
+      "texto": "Participó en un ensayo clínico que terminó en junio de 2026.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": 6,
+      "esperado_confianza": "baja",
+      "requiere_cita": true
+    },
+    {
+      "id": "EST-04",
+      "criterio": "EXC-OTRO-ESTUDIO",
+      "sexo_biologico_codigo": 2,
+      "texto": "Participó en un estudio clínico que finalizó en septiembre de 2026.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 3,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "EST-05",
+      "criterio": "EXC-OTRO-ESTUDIO",
+      "sexo_biologico_codigo": 1,
+      "texto": "Participó en un estudio que terminó en marzo de 2025.",
+      "esperado_estado": "no_cumple",
+      "esperado_valor": 21,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "EST-06",
+      "criterio": "EXC-OTRO-ESTUDIO",
+      "sexo_biologico_codigo": 2,
+      "texto": "Finalizó un protocolo hace 4 meses.",
+      "esperado_estado": "cumple",
+      "esperado_valor": 4,
+      "esperado_confianza": "alta",
+      "requiere_cita": true
+    },
+    {
+      "id": "EST-07",
+      "criterio": "EXC-OTRO-ESTUDIO",
+      "sexo_biologico_codigo": 1,
+      "texto": "Control ambulatorio habitual sin novedades clínicas.",
+      "esperado_estado": "sin_info",
+      "esperado_valor": null,
+      "esperado_confianza": "baja",
+      "requiere_cita": false
+    }
+  ]
+}

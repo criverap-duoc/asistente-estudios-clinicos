@@ -1,0 +1,316 @@
+{
+  "avisos": [
+    {
+      "nota_id": "NOTA-001",
+      "paciente": "PAC-301",
+      "medico_id": "MED-05",
+      "resultado": "candidato",
+      "texto": "PAC-301 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-002",
+      "paciente": "PAC-302",
+      "medico_id": "MED-01",
+      "resultado": "candidato",
+      "texto": "PAC-302 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-003",
+      "paciente": "PAC-303",
+      "medico_id": "MED-04",
+      "resultado": "candidato",
+      "texto": "PAC-303 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-006",
+      "paciente": "PAC-306",
+      "medico_id": "MED-03",
+      "resultado": "candidato",
+      "texto": "PAC-306 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-007",
+      "paciente": "PAC-307",
+      "medico_id": "MED-02",
+      "resultado": "candidato",
+      "texto": "PAC-307 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-010",
+      "paciente": "PAC-310",
+      "medico_id": "MED-05",
+      "resultado": "candidato",
+      "texto": "PAC-310 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-011",
+      "paciente": "PAC-311",
+      "medico_id": "MED-03",
+      "resultado": "candidato",
+      "texto": "PAC-311 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-013",
+      "paciente": "PAC-313",
+      "medico_id": "MED-03",
+      "resultado": "revisar",
+      "texto": "PAC-313 revisar EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: embarazo, renal, insulina. Falta confirmar: otro estudio. Decisión del médico; no se contactó al paciente.",
+      "palabras": 25,
+      "faltantes": [
+        "EXC-OTRO-ESTUDIO"
+      ]
+    },
+    {
+      "nota_id": "NOTA-015",
+      "paciente": "PAC-315",
+      "medico_id": "MED-05",
+      "resultado": "revisar",
+      "texto": "PAC-315 revisar EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina; no aplica: embarazo. Falta confirmar: otro estudio. Decisión del médico; no se contactó al paciente.",
+      "palabras": 27,
+      "faltantes": [
+        "EXC-OTRO-ESTUDIO"
+      ]
+    },
+    {
+      "nota_id": "NOTA-017",
+      "paciente": "PAC-317",
+      "medico_id": "MED-01",
+      "resultado": "revisar",
+      "texto": "PAC-317 revisar EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio. Falta confirmar: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 25,
+      "faltantes": [
+        "EXC-EMBARAZO"
+      ]
+    },
+    {
+      "nota_id": "NOTA-019",
+      "paciente": "PAC-319",
+      "medico_id": "MED-05",
+      "resultado": "revisar",
+      "texto": "PAC-319 revisar EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, otro estudio; no aplica: embarazo. Falta confirmar: insulina. Decisión del médico; no se contactó al paciente.",
+      "palabras": 27,
+      "faltantes": [
+        "EXC-INSULINA"
+      ]
+    },
+    {
+      "nota_id": "NOTA-022",
+      "paciente": "PAC-322",
+      "medico_id": "MED-02",
+      "resultado": "candidato",
+      "texto": "PAC-322 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-023",
+      "paciente": "PAC-323",
+      "medico_id": "MED-03",
+      "resultado": "candidato",
+      "texto": "PAC-323 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: embarazo, renal, insulina, otro estudio. Decisión del médico; no se contactó al paciente.",
+      "palabras": 24,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-024",
+      "paciente": "PAC-324",
+      "medico_id": "MED-01",
+      "resultado": "revisar",
+      "texto": "PAC-324 revisar EST-01. Cumple: edad, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Falta confirmar: DM2. Decisión del médico; no se contactó al paciente.",
+      "palabras": 27,
+      "faltantes": [
+        "INC-DX"
+      ]
+    },
+    {
+      "nota_id": "NOTA-025",
+      "paciente": "PAC-325",
+      "medico_id": "MED-06",
+      "resultado": "revisar",
+      "texto": "PAC-325 revisar EST-01. Cumple: edad, DM2. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Falta confirmar: HbA1c. Decisión del médico; no se contactó al paciente.",
+      "palabras": 27,
+      "faltantes": [
+        "INC-HBA1C"
+      ]
+    },
+    {
+      "nota_id": "NOTA-029",
+      "paciente": "PAC-329",
+      "medico_id": "MED-01",
+      "resultado": "candidato",
+      "texto": "PAC-329 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: embarazo, renal, insulina, otro estudio. Decisión del médico; no se contactó al paciente.",
+      "palabras": 24,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-031",
+      "paciente": "PAC-331",
+      "medico_id": "MED-06",
+      "resultado": "candidato",
+      "texto": "PAC-331 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-032",
+      "paciente": "PAC-332",
+      "medico_id": "MED-01",
+      "resultado": "candidato",
+      "texto": "PAC-332 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: embarazo, renal, insulina, otro estudio. Decisión del médico; no se contactó al paciente.",
+      "palabras": 24,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-035",
+      "paciente": "PAC-335",
+      "medico_id": "MED-02",
+      "resultado": "candidato",
+      "texto": "PAC-335 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-036",
+      "paciente": "PAC-336",
+      "medico_id": "MED-05",
+      "resultado": "revisar",
+      "texto": "PAC-336 revisar EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: insulina, otro estudio; no aplica: embarazo. Falta confirmar: renal. Decisión del médico; no se contactó al paciente.",
+      "palabras": 27,
+      "faltantes": [
+        "EXC-RENAL"
+      ]
+    },
+    {
+      "nota_id": "NOTA-038",
+      "paciente": "PAC-338",
+      "medico_id": "MED-03",
+      "resultado": "candidato",
+      "texto": "PAC-338 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: embarazo, renal, insulina, otro estudio. Decisión del médico; no se contactó al paciente.",
+      "palabras": 24,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-039",
+      "paciente": "PAC-339",
+      "medico_id": "MED-05",
+      "resultado": "revisar",
+      "texto": "PAC-339 revisar EST-01. Cumple: edad, DM2. Exclusiones no presentes: embarazo, renal, insulina, otro estudio. Falta confirmar: HbA1c. Decisión del médico; no se contactó al paciente.",
+      "palabras": 25,
+      "faltantes": [
+        "INC-HBA1C"
+      ]
+    },
+    {
+      "nota_id": "NOTA-040",
+      "paciente": "PAC-340",
+      "medico_id": "MED-06",
+      "resultado": "revisar",
+      "texto": "PAC-340 revisar EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: embarazo, renal, otro estudio. Falta confirmar: insulina. Decisión del médico; no se contactó al paciente.",
+      "palabras": 25,
+      "faltantes": [
+        "EXC-INSULINA"
+      ]
+    },
+    {
+      "nota_id": "NOTA-041",
+      "paciente": "PAC-341",
+      "medico_id": "MED-02",
+      "resultado": "candidato",
+      "texto": "PAC-341 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-043",
+      "paciente": "PAC-343",
+      "medico_id": "MED-05",
+      "resultado": "revisar",
+      "texto": "PAC-343 revisar EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio. Falta confirmar: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 25,
+      "faltantes": [
+        "EXC-EMBARAZO"
+      ]
+    },
+    {
+      "nota_id": "NOTA-045",
+      "paciente": "PAC-345",
+      "medico_id": "MED-05",
+      "resultado": "revisar",
+      "texto": "PAC-345 revisar EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: insulina, otro estudio; no aplica: embarazo. Falta confirmar: renal. Decisión del médico; no se contactó al paciente.",
+      "palabras": 27,
+      "faltantes": [
+        "EXC-RENAL"
+      ]
+    },
+    {
+      "nota_id": "NOTA-049",
+      "paciente": "PAC-349",
+      "medico_id": "MED-03",
+      "resultado": "candidato",
+      "texto": "PAC-349 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: embarazo, renal, insulina, otro estudio. Decisión del médico; no se contactó al paciente.",
+      "palabras": 24,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-051",
+      "paciente": "PAC-351",
+      "medico_id": "MED-06",
+      "resultado": "candidato",
+      "texto": "PAC-351 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-052",
+      "paciente": "PAC-352",
+      "medico_id": "MED-04",
+      "resultado": "candidato",
+      "texto": "PAC-352 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-056",
+      "paciente": "PAC-356",
+      "medico_id": "MED-03",
+      "resultado": "candidato",
+      "texto": "PAC-356 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-057",
+      "paciente": "PAC-357",
+      "medico_id": "MED-01",
+      "resultado": "candidato",
+      "texto": "PAC-357 posible candidato EST-01. Cumple: edad, DM2, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Decisión del médico; no se contactó al paciente.",
+      "palabras": 26,
+      "faltantes": []
+    },
+    {
+      "nota_id": "NOTA-058",
+      "paciente": "PAC-358",
+      "medico_id": "MED-02",
+      "resultado": "revisar",
+      "texto": "PAC-358 revisar EST-01. Cumple: edad, HbA1c. Exclusiones no presentes: renal, insulina, otro estudio; no aplica: embarazo. Falta confirmar: DM2. Decisión del médico; no se contactó al paciente.",
+      "palabras": 27,
+      "faltantes": [
+        "INC-DX"
+      ]
+    }
+  ]
+}
