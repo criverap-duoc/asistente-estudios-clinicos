@@ -1,6 +1,7 @@
 """Interfaz de línea de comandos del asistente EST-01."""
 
 import argparse
+from datetime import date
 import json
 import re
 from collections.abc import Sequence
@@ -10,13 +11,18 @@ from typing import Any
 
 from asistente.baseline import evaluar_baseline
 from asistente.config import ESTUDIO_ID, FECHA_REFERENCIA, MAX_PALABRAS_AVISO
-from asistente.contrato import ResultadoPacienteOut, ResumenPII
+from asistente.contrato import (
+    ResultadoEjecucion,
+    ResultadoPacienteOut,
+    ResumenPII,
+)
 from asistente.evaluacion.errores import generar_reporte_errores
 from asistente.evaluacion.metricas import (
     calcular_metricas_por_particion,
     particionar_notas,
 )
-from asistente.io import cargar_etiquetas, cargar_notas
+from asistente.informe import renderizar_informe_html
+from asistente.io import NotaClinica, cargar_etiquetas, cargar_notas
 from asistente.pipeline import procesar_notas
 from asistente.privacidad.redactor import redactar_nota
 from asistente.privacidad.verificador_pii import tiene_residuo_pii
@@ -29,12 +35,15 @@ SALIDA_RESULTADOS_POR_DEFECTO = "outputs/resultados.json"
 SALIDA_AVISOS_POR_DEFECTO = "outputs/avisos.json"
 SALIDA_METRICAS_POR_DEFECTO = "outputs/metricas.json"
 SALIDA_ERRORES_POR_DEFECTO = "outputs/errores.md"
+SALIDA_INFORME_POR_DEFECTO = "outputs/informe.html"
+SALIDA_INFORME_SINTETICO_POR_DEFECTO = "informe/index.html"
+NOTAS_ADVERSARIAS_POR_DEFECTO = "data/synthetic/notas_adversarias.json"
 REGISTRO_ACCIONES_POR_DEFECTO = "outputs/registro_acciones.jsonl"
 _RE_MEDICO_ID = re.compile(r"^MED-\d{2}$")
 
 
 def _crear_parser() -> argparse.ArgumentParser:
-    """Construye el parser con los 4 subcomandos del asistente."""
+    """Construye el parser con los 5 subcomandos del asistente."""
     parser = argparse.ArgumentParser(
         prog="python -m asistente",
         description="Asistente de preselección clínica para el estudio EST-01.",
@@ -77,6 +86,15 @@ def _crear_parser() -> argparse.ArgumentParser:
     accion.add_argument("--paciente", default=None)
     accion.add_argument("--registro", default=REGISTRO_ACCIONES_POR_DEFECTO)
     accion.add_argument("--listar", action="store_true")
+
+    informe = subparsers.add_parser(
+        "informe",
+        help="Genera un informe HTML estático autocontenido (local o demo sintética).",
+    )
+    informe.add_argument("--resultados", default=SALIDA_RESULTADOS_POR_DEFECTO)
+    informe.add_argument("--metricas", default=SALIDA_METRICAS_POR_DEFECTO)
+    informe.add_argument("--salida", default=None)
+    informe.add_argument("--sintetico", action="store_true")
     return parser
 
 
@@ -402,8 +420,86 @@ def _ejecutar_evaluar(
     return 0
 
 
+def _ejecutar_informe(
+    resultados_ruta: str,
+    metricas_ruta: str,
+    salida_ruta: str | None,
+    sintetico: bool,
+) -> int:
+    """Genera el informe HTML estático autocontenido e imprime solo resumen numérico."""
+    ruta_metricas = Path(metricas_ruta)
+    metricas: dict[str, Any] | None = None
+    if ruta_metricas.is_file():
+        datos_m = json.loads(ruta_metricas.read_text(encoding="utf-8"))
+        if isinstance(datos_m, dict):
+            metricas = datos_m
+
+    if sintetico:
+        ruta_adv = Path(NOTAS_ADVERSARIAS_POR_DEFECTO)
+        if not ruta_adv.is_file():
+            print(f"No se encontró el archivo sintético: {ruta_adv}")
+            return 2
+        datos_adv = json.loads(ruta_adv.read_text(encoding="utf-8"))
+        fecha_ref_str = datos_adv.get("fecha_referencia")
+        fecha_ref = (
+            date.fromisoformat(fecha_ref_str)
+            if isinstance(fecha_ref_str, str)
+            else FECHA_REFERENCIA
+        )
+        notas_sinteticas: list[NotaClinica] = []
+        for idx, caso in enumerate(datos_adv.get("notas", []), start=1):
+            notas_sinteticas.append(
+                NotaClinica(
+                    nota_id=str(caso["id"]),
+                    paciente_id=f"PAC-{800 + idx:03d}",
+                    tipo_identificador=7,
+                    sexo_biologico_codigo=int(caso["sexo_biologico_codigo"]),
+                    medico_id="MED-00",
+                    texto=str(caso["texto"]),
+                )
+            )
+        ejecucion = procesar_notas(notas_sinteticas, fecha_referencia=fecha_ref)
+        modo_demo = "sintetico"
+        titulo = "EST-01 — Demo sintética de preselección clínica"
+        ruta_salida = Path(
+            salida_ruta if salida_ruta is not None else SALIDA_INFORME_SINTETICO_POR_DEFECTO
+        )
+    else:
+        ruta_resultados = Path(resultados_ruta)
+        if not ruta_resultados.is_file():
+            print(f"No se encontró el archivo de resultados: {ruta_resultados}")
+            return 2
+        ejecucion = ResultadoEjecucion.model_validate_json(
+            ruta_resultados.read_text(encoding="utf-8")
+        )
+        modo_demo = "local"
+        titulo = "EST-01 — Informe local de preselección clínica"
+        ruta_salida = Path(
+            salida_ruta if salida_ruta is not None else SALIDA_INFORME_POR_DEFECTO
+        )
+
+    html_out = renderizar_informe_html(
+        resultados=ejecucion,
+        metricas=metricas,
+        titulo=titulo,
+        modo_demo=modo_demo,
+    )
+    ruta_salida.parent.mkdir(parents=True, exist_ok=True)
+    bytes_escritos = ruta_salida.write_text(html_out, encoding="utf-8")
+    bloqueadas = sum(1 for p in ejecucion.pacientes if p.bloqueada)
+
+    print(f"Informe generado en: {ruta_salida}")
+    print(f"Modo: {modo_demo}")
+    print(f"Tamaño (bytes): {ruta_salida.stat().st_size}")
+    print(f"Caracteres escritos: {bytes_escritos}")
+    print(f"Pacientes incluidos: {len(ejecucion.pacientes)}")
+    print(f"Bloqueadas: {bloqueadas}")
+    print(f"Métricas cargadas: {'sí' if metricas is not None else 'no'}")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
-    """Punto de entrada del CLI; los 4 subcomandos están operativos."""
+    """Punto de entrada del CLI; los 5 subcomandos están operativos."""
     parser = _crear_parser()
     args = parser.parse_args(argv)
     if args.comando == "redactar":
@@ -416,5 +512,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _ejecutar_avisos(args.entrada, args.resultados, args.salida)
     if args.comando == "accion":
         return _ejecutar_accion(args)
+    if args.comando == "informe":
+        return _ejecutar_informe(
+            args.resultados, args.metricas, args.salida, args.sintetico
+        )
     parser.error(f"Subcomando no reconocido: {args.comando}")
     return 2

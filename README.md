@@ -75,12 +75,15 @@ decision.py (función pura R4/R5) ──► contrato.py (Pydantic estricto)
 │   ├── DEFENSA.md
 │   ├── USO_DE_IA.md
 │   └── perfil_datos.md
+├── informe/
+│   └── index.html              (demo 100 % sintética)
 ├── outputs/
 │   ├── avisos.json
 │   ├── errores.md
+│   ├── informe.html            (en .gitignore)
 │   ├── metricas.json
 │   ├── redactado.json          (en .gitignore)
-│   ├── resultados.json
+│   ├── resultados.json         (en .gitignore)
 │   └── revision_adversaria.md
 ├── src/
 │   └── asistente/
@@ -93,6 +96,7 @@ decision.py (función pura R4/R5) ──► contrato.py (Pydantic estricto)
 │       ├── contrato.py
 │       ├── decision.py
 │       ├── evidencia.py
+│       ├── informe.py
 │       ├── io.py
 │       ├── pipeline.py
 │       ├── registro.py
@@ -107,6 +111,7 @@ decision.py (función pura R4/R5) ──► contrato.py (Pydantic estricto)
     ├── test_evaluacion.py
     ├── test_extraccion_criterios.py
     ├── test_extraccion_negacion.py
+    ├── test_informe.py
     └── test_privacidad.py
 ```
 
@@ -130,7 +135,7 @@ decision.py (función pura R4/R5) ──► contrato.py (Pydantic estricto)
 - **Guardia final en CLI:** tanto `evaluar` como `avisos` ejecutan `tiene_residuo_pii` sobre la salida serializada antes de escribir en `outputs/` (y `avisos` sanitiza `medico_id` fuera de `^MED-\d{2}$`, corrección H-10).
 - **Verificación sobre el corpus del desafío:** **0 fugas** detectadas contra `data/raw/pii_verdad.json` en `outputs/` y en el repositorio; **0/60 notas bloqueadas** en `notas_clinicas.csv` (las 10 notas con datos personales ficticios fueron redactadas sin residuo).
 - **Límites honestos de las expresiones regulares:** las regex no cubren el 100 % de la PII posible en texto libre real. Quedan fuera o requieren bloqueo manual: nombres desconocidos sin título ni etiqueta, teléfonos fijos de 8 dígitos sin prefijo ni etiqueta, y RUT con espacios entre dígitos (`ADV-17`..`ADV-20`). En el lado de falsos positivos, el verificador puede marcar `Santiago` (ciudad homógrafa con nombre de pila), fechas `DD-MM-AAAA`/`DD.MM.AAAA` y la palabra `run` (`H-09`).
-- **Marco normativo:** este proyecto aplica buenas prácticas técnicas de minimización y privacidad por diseño sobre datos ficticios (`[VERIFICAR NORMATIVA]` antes de citar disposiciones legales específicas).
+- **Marco normativo:** este proyecto aplica buenas prácticas técnicas de minimización y privacidad por diseño sobre datos 100 % ficticios, sin citar disposiciones legales específicas.
 
 ---
 
@@ -256,7 +261,14 @@ uv run pytest -q -rs
 uv run python -m asistente redactar
 uv run python -m asistente avisos
 uv run python -m asistente evaluar
+uv run python -m asistente informe --sintetico --salida informe/index.html
+uv run python -m asistente informe --resultados outputs/resultados.json --metricas outputs/metricas.json --salida outputs/informe.html
 ```
+
+El subcomando `informe` genera un único archivo HTML estático autocontenido (sin CDNs ni paso de compilación):
+
+- Con `--sintetico` ignora `--resultados`, procesa las 21 notas de `data/synthetic/notas_adversarias.json` (`PAC-801`..`PAC-821`) y escribe `informe/index.html` (apto para versionar / GitHub Pages).
+- En modo local genera `outputs/informe.html` desde `outputs/resultados.json` y `outputs/metricas.json`. Tanto `outputs/resultados.json` como `outputs/informe.html` están en `.gitignore` y se regeneran localmente con `data/raw/`.
 
 Ejemplo de registro de acción del médico en JSONL:
 
@@ -271,12 +283,20 @@ uv run python -m asistente accion --listar --registro outputs/acciones.jsonl
 
 ## 11. Cómo se probó
 
-Ejecución real de la suite tras el cierre documental:
+Ejecución real de la suite tras añadir el generador de informe HTML y `tests/test_informe.py`:
 
 ```text
 uv run pytest -q -rs
-333 passed, 6 xfailed
+339 passed, 6 xfailed in 2.33s
 ```
+
+Verificación previa ejecutada en clon limpio sin `data/raw/`:
+
+```text
+325 passed, 8 skipped, 6 xfailed in 2.43s
+```
+
+(`325 + 8 = 333` pruebas antes de incorporar las 6 pruebas sintéticas de `tests/test_informe.py`.)
 
 Los **6 `xfail(strict=True)`** corresponden a límites conocidos y explícitos en `tests/test_adversarial.py`:
 

@@ -677,12 +677,12 @@ def test_io_lectura_csv_json_y_n231_bom(tmp_path: Path) -> None:
 def test_cli_subcomandos_en_help(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """Verifica que los 4 subcomandos estén registrados y sin stubs pendientes."""
+    """Verifica que los 5 subcomandos estén registrados y sin stubs pendientes."""
     assert not hasattr(cli, "_BLOQUES_PENDIENTES")
     with pytest.raises(SystemExit) as exc_info:
         cli.main(["--help"])
     assert exc_info.value.code == 0
     salida = capsys.readouterr().out
-    for subcomando in ("redactar", "evaluar", "avisos", "accion"):
+    for subcomando in ("redactar", "evaluar", "avisos", "accion", "informe"):
         assert subcomando in salida
     assert "pendiente:" not in salida.lower()
